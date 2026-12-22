@@ -1,8 +1,8 @@
 %% OPP_GLME_Reporting_Sept2026.m
 % =========================================================================
 % Re-fits the three mixed-effects models of Figure 2B-D from the long table
-% BehavioralDataOPPI_20250206.csv and writes every coefficient in the
-% Communications Psychology format: estimate, SE, 95% CI, t(df), p, plus an
+% BehavioralDataOPPI_20250206.csv and writes every coefficient with its
+% estimate, SE, 95% CI, t(df) and p, plus an
 % odds ratio (with CI) for the binomial model and marginal / conditional R2
 % (Nakagawa & Schielzeth) for each model.
 %
@@ -17,25 +17,23 @@
 % EP1, Risk1, EP2, PainPE, Surp are already z-scored in the CSV; bids, painO
 % and ratings are raw. target: 0 = self, 1 = other. Gender as nuisance.
 %
-% Outputs (NewResults/September):
+% Outputs (outDir):
 %   GLME_Coefficients_Sept2026.csv     all models, all terms
-%   GLME_ReportingLines_Sept2026.txt   paste-ready lines + R2 + fit info
+%   GLME_ReportingLines_Sept2026.txt   reporting lines + R2 + fit info
 %
-% Check before trusting: CHOICE_SURE_CODE below. The paper reports
-% "higher likelihood of sure-option selection"; set which value of
-% 'choices' is the sure option (the script prints the sure rate per target
-% so you can match it against what you know).
+% CHOICE_SURE_CODE below sets which value of 'choices' is the sure option.
+% The script prints the rate of sure-option choices per target.
 % =========================================================================
 
 clear; clc;
 
 %% ========== CONFIG ==========
-csvFile = '/Volumes/ISEEOPP/UniGe_ToPLaB/Recovered/ImagingData/Behavioral/BehavioralDataOPPI_20250206.csv';
-outDir  = '/Volumes/ISEEOPP/UniGe_ToPLaB/Recovered/NewResults/September';
+csvFile = '/path/to/BehavioralDataOPPI_20250206.csv';
+outDir  = '/path/to/output';
 if ~exist(outDir,'dir'), mkdir(outDir); end
 OUT_TAG = 'Sept2026';
 CHOICE_SURE_CODE = 1;          % value of 'choices' that means the SURE option
-RANDOM = '(1|subject)';        % change to e.g. '(1 + target|subject)' if that is what was fit
+RANDOM = '(1|subject)';        % random intercept per participant
 ALPHA = 0.05;
 
 %% ========== DATA ==========
